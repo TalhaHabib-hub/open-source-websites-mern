@@ -1,0 +1,64 @@
+.navbar{
+  padding:20px 0px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.navbar .logo{
+  width:150px;
+}
+.navbar-menu{
+  display:flex;
+  list-style:none;
+  gap:20px;
+  color:#49557e;
+  font-size:18px;
+}
+.navbar-right{
+  display:flex;
+  align-items:center; 
+  gap:40px;
+}
+.navbar button{
+  padding:10px 30px;
+  border-radius:50px;
+  cursor:pointer;
+  border:1px solid tomato;
+  background-color:transparent;
+  color:#49557e;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s ease-in-out;
+}
+.navbar button:hover{
+  background-color:tomato;
+  color:white;
+  transition:0.3s ease-in-out;
+}
+.navbar-menu .active{
+  color:tomato;
+  font-weight:600;
+  padding-bottom:5px;
+  border-bottom:2px solid tomato;
+}
+.navbar-menu li{
+  cursor:pointer;
+}
+.navbar-menu li:hover{
+  color:tomato;
+}
+.navbar-search-icon{
+  position:relative;
+  /* position: relative; means the element stays in its normal position, but you can move it using top, right, bottom, or left. */
+  cursor:pointer;
+}
+.navbar-search-icon .dot{
+  position:absolute;
+  /* position: absolute; means the element is positioned relative to its nearest parent that has a position other than static (usually relative). */
+  top:-8px;
+  right:-8px;
+  min-width:10px;
+  min-height:10px;
+  background-color:tomato;
+  border-radius:50%;
+}
