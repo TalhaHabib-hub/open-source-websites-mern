@@ -1,64 +1,350 @@
-.navbar{
-  padding:20px 0px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+.navbar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 20px 0;
 }
-.navbar .logo{
-  width:150px;
+
+.navbar .logo {
+  display: block;
+  width: 150px;
+  flex-shrink: 0;
 }
-.navbar-menu{
-  display:flex;
-  list-style:none;
-  gap:20px;
-  color:#49557e;
-  font-size:18px;
+
+.navbar-menu {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 32px);
+  margin: 0;
+  padding: 0;
+  color: #49557e;
+  font-size: 17px;
+  list-style: none;
 }
-.navbar-right{
-  display:flex;
-  align-items:center; 
-  gap:40px;
+
+.navbar-menu li {
+  position: relative;
+  padding: 6px 0;
+  cursor: pointer;
+  animation: navbar-link-enter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition:
+    color 0.6s ease,
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.navbar button{
-  padding:10px 30px;
-  border-radius:50px;
-  cursor:pointer;
-  border:1px solid tomato;
-  background-color:transparent;
-  color:#49557e;
-  font-size:16px;
-  cursor:pointer;
-  transition:0.3s ease-in-out;
+
+.navbar-menu li:nth-child(2) {
+  animation-delay: 80ms;
 }
-.navbar button:hover{
-  background-color:tomato;
-  color:white;
-  transition:0.3s ease-in-out;
+
+.navbar-menu li:nth-child(3) {
+  animation-delay: 160ms;
 }
-.navbar-menu .active{
-  color:tomato;
-  font-weight:600;
-  padding-bottom:5px;
-  border-bottom:2px solid tomato;
+
+.navbar-menu li:nth-child(4) {
+  animation-delay: 240ms;
 }
-.navbar-menu li{
-  cursor:pointer;
+
+.navbar-menu li::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background-color: tomato;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.navbar-menu li:hover{
-  color:tomato;
+
+.navbar-menu li:not(.active):hover,
+.navbar-menu .active {
+  color: tomato;
 }
-.navbar-search-icon{
-  position:relative;
-  /* position: relative; means the element stays in its normal position, but you can move it using top, right, bottom, or left. */
-  cursor:pointer;
+
+.navbar-menu li:not(.active):hover {
+  transform: translateY(-1px);
 }
-.navbar-search-icon .dot{
-  position:absolute;
-  /* position: absolute; means the element is positioned relative to its nearest parent that has a position other than static (usually relative). */
-  top:-8px;
-  right:-8px;
-  min-width:10px;
-  min-height:10px;
-  background-color:tomato;
-  border-radius:50%;
+
+.navbar-menu .active {
+  font-weight: 600;
+}
+
+.navbar-menu .active::after {
+  transform: scaleX(1);
+}
+
+@keyframes navbar-link-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.5vw, 36px);
+  flex-shrink: 0;
+}
+
+.navbar-right .navbar-menu-toggle {
+  display: none;
+}
+
+.navbar-right .navbar-icon-button {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  padding: 4px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #49557e;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.navbar-icon-button svg,
+.navbar-cart-icon svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.navbar-right .navbar-icon-button:hover {
+  background-color: #fff0ed;
+  color: tomato;
+  transform: translateY(-1px);
+}
+
+.navbar-cart-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: #49557e;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.navbar-cart-icon:hover {
+  color: tomato;
+  transform: translateY(-1px);
+}
+
+.navbar-cart-icon .dot {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background-color: tomato;
+}
+
+.navbar button {
+  padding: 10px 24px;
+  border: 1px solid tomato;
+  border-radius: 50px;
+  background-color: transparent;
+  color: #49557e;
+  font-size: 15px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.navbar button:hover {
+  background-color: tomato;
+  color: #fff;
+  box-shadow: 0 4px 12px rgb(255 99 71 / 22%);
+}
+
+@media (max-width: 850px) {
+  .navbar {
+    gap: 18px;
+  }
+
+  .navbar .logo {
+    width: 130px;
+  }
+
+  .navbar-menu {
+    gap: 16px;
+    font-size: 15px;
+  }
+
+  .navbar-right {
+    gap: 18px;
+  }
+
+  .navbar button {
+    padding: 9px 18px;
+  }
+}
+
+@media (max-width: 760px) {
+  .navbar {
+    gap: 14px;
+  }
+
+  .navbar .logo {
+    width: 125px;
+  }
+
+  .navbar-menu {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% - 4px);
+    right: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 8px;
+    border: 1px solid #ececf0;
+    border-radius: 14px;
+    background-color: #fff;
+    box-shadow: 0 14px 32px rgb(38 38 38 / 12%);
+    font-size: 15px;
+  }
+
+  .navbar-menu.is-open {
+    display: flex;
+  }
+
+  .navbar-menu li {
+    padding: 11px 12px;
+    border-radius: 8px;
+  }
+
+  .navbar-menu li:not(.active):hover {
+    background-color: #fff6f3;
+    transform: translateX(2px);
+  }
+
+  .navbar-menu .active::after {
+    right: auto;
+    left: 12px;
+    width: 32px;
+  }
+
+  .navbar-right {
+    gap: 14px;
+  }
+
+  .navbar-right .navbar-menu-toggle {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-content: center;
+    gap: 5px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #49557e;
+    box-shadow: none;
+  }
+
+  .navbar-right .navbar-menu-toggle:hover {
+    background-color: #fff0ed;
+    color: tomato;
+    box-shadow: none;
+  }
+
+  .navbar-menu-toggle span {
+    display: block;
+    width: 19px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: currentColor;
+    transition:
+      transform 0.25s ease,
+      opacity 0.2s ease;
+  }
+
+  .navbar-menu-toggle.is-open span:first-child {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .navbar-menu-toggle.is-open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .navbar-menu-toggle.is-open span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 14px 0;
+  }
+
+  .navbar .logo {
+    width: 105px;
+  }
+
+  .navbar-right {
+    gap: 8px;
+  }
+
+  .navbar-icon-button svg,
+  .navbar-cart-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .navbar button {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  .navbar-right .navbar-menu-toggle {
+    width: 34px;
+    height: 34px;
+  }
+
+  .navbar-menu-toggle span {
+    width: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-menu li {
+    animation: none;
+    transition: none;
+  }
+
+  .navbar-menu li::after {
+    transition: none;
+  }
+
+  .navbar-menu-toggle span {
+    transition: none;
+  }
 }

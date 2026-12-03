@@ -1,40 +1,49 @@
 .explore-menu {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: clamp(14px, 2vw, 20px);
 }
 .explore-menu h1 {
-  color:#262626;
+  color: #262626;
   font-weight: 500;
+  font-size: clamp(25px, 3vw, 34px);
 }
 .explore-menu-text {
   max-width: 60%;
   color: #8e8e8e;
+  line-height: 1.6;
 }
 .explore-menu-list {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
-  gap: 30px;
+  gap: clamp(18px, 3vw, 30px);
   text-align: center;
-  margin-top: 20px 0px;
-  overflow-x:scroll;
+  margin: 8px 0 0;
+  padding: 0 0 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
 }
 .explore-menu-list::-webkit-scrollbar {
   display: none;
 }
+.explore-menu-item {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
 .explore-menu-item img{
-  width: 7.5vw;
-  min-width: 80px;
+  width: clamp(76px, 8vw, 112px);
   cursor: pointer;
   border-radius: 50%;
-  transition:  0.2s;
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 .explore-menu-item p{
-  font-size: max(1.4vw,16px);
+  font-size: clamp(14px, 1.4vw, 18px);
   color: #8e8e8e;
   margin-top: 10px;
   cursor: pointer;
+  white-space: nowrap;
 }
 .explore-menu hr{
   border: none;
@@ -45,4 +54,14 @@
 .explore-menu .active{
   border:4px solid tomato;
   padding: 2px;
+}
+
+@media (max-width: 600px) {
+  .explore-menu-text {
+    max-width: 100%;
+  }
+
+  .explore-menu-list {
+    gap: 18px;
+  }
 }

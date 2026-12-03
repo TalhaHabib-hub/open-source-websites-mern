@@ -1,29 +1,56 @@
 import React, { useState } from 'react'
 import './Navbar.css'
 import {assets} from '../../assets/frontend_assets/assets'
-const Navbar = () => {
+import { Link } from 'react-router-dom'
+const Navbar = ({ setLoginInPopup}) => {
   //state for menu toggle
-   const [menu,setMenu] = useState('home')
+  const [menu, setMenu] = useState('home')
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+
+  const selectMenu = (selectedMenu) => {
+    setMenu(selectedMenu)
+    setIsMenuOpen(false)
+  }
 
 
   return (
-    <div className="navbar">
+    <nav className="navbar" aria-label="Main navigation">
       <img src={assets.logo} alt="Logo" className="logo" />
-      <ul className="navbar-menu">
-        <li onClick={()=>setMenu('home')} className={menu==='home'?'active':''}>Home</li>
-        <li onClick={()=>setMenu('about')} className={menu==='about'?'active':''}>About</li>
-        <li onClick={()=>setMenu('mobile-app')} className={menu==='mobile-app'?'active':''}>mobile app</li>
-        <li onClick={()=>setMenu('contact')} className={menu==='contact'?'active':''}>Contact</li>
+      <ul id="navbar-menu" className={`navbar-menu${isMenuOpen ? ' is-open' : ''}`}>
+        <Link href='/' onClick={() => selectMenu('home')} className={menu === 'home' ? 'active' : ''}>Home</Link>
+        <a href='#explore-menu' onClick={() => selectMenu('about')} className={menu === 'about' ? 'active' : ''}>About</a>
+        <a href='#app-download' onClick={() => selectMenu('mobile-app')} className={menu === 'mobile-app' ? 'active' : ''}>mobile app</a>
+        <a href='#footer-display' onClick={() => selectMenu('contact')} className={menu === 'contact' ? 'active' : ''}>Contact</a>
       </ul>
       <div className="navbar-right">
-        <img src={assets.search_icon} alt="Search"  />
-        <div className="navbar-search-icon">
-          <img src={assets.basket_icon} alt="basket" />
+        <button className="navbar-icon-button" type="button" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="7.2" />
+            <path d="m16.1 16.1 4.2 4.2" />
+          </svg>
+        </button>
+        <div className="navbar-cart-icon">
+          <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Shopping bag">
+            <path d="M5.5 9h13l-1.2 10H6.7L5.5 9Z" />
+            <path d="M9 9V7a3 3 0 0 1 6 0v2" />
+          </svg>
           <div className="dot"></div>
         </div>
-        <button>sign in</button>
+        <button className="navbar-sign-in" onClick={()=>setLoginInPopup(true)}>sign in</button>
+        <button
+          className={`navbar-menu-toggle${isMenuOpen ? ' is-open' : ''}`}
+          type="button"
+          aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={isMenuOpen}
+          aria-controls="navbar-menu"
+          onClick={() => setIsMenuOpen((isOpen) => !isOpen)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
       </div>
-    </div>
+    </nav>
   )
 }
 

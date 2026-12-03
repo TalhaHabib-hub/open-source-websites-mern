@@ -5,6 +5,7 @@
   margin: 0;
   box-sizing: border-box;
   font-family: 'Outfit', sans-serif;
+  scroll-behavior: smooth;
 }
 
 body{
@@ -18,8 +19,13 @@ a{
   /*copy the value from the parent element. */
 }
 .app{
-  width:80%;
+  width:min(80%, 1200px);
   margin:0 auto;
+}
+@media (max-width: 768px) {
+  .app {
+    width: 92%;
+  }
 }
 @keyframes fadeIn {
   from {
