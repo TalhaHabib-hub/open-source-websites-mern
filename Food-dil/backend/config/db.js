@@ -1,3 +1,6 @@
+import { setServers } from "node:dns";
+
+setServers(["1.1.1.1", "1.0.0.1"]);
 import mongoose from "mongoose"
 
 export const connectDB = async () => {
