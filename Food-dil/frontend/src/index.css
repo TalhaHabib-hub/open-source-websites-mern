@@ -9,6 +9,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 92px;
 }
 
 body{
@@ -23,11 +24,17 @@ a{
 }
 .app{
   width:min(80%, 1200px);
+  padding-top: 78px;
   margin:0 auto;
 }
 @media (max-width: 768px) {
   .app {
     width: 92%;
+    padding-top: 66px;
+  }
+
+  html {
+    scroll-padding-top: 72px;
   }
 }
 @keyframes fadeIn {

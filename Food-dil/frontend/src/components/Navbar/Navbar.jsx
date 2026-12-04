@@ -1,11 +1,13 @@
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
 import './Navbar.css'
 import {assets} from '../../assets/frontend_assets/assets'
 import { Link } from 'react-router-dom'
+import { StoreContext } from '../../context/StoreContext'
 const Navbar = ({ setLoginInPopup}) => {
   //state for menu toggle
   const [menu, setMenu] = useState('home')
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const {getTotalCartAmount} = useContext(StoreContext)
 
   const selectMenu = (selectedMenu) => {
     setMenu(selectedMenu)
@@ -18,7 +20,7 @@ const Navbar = ({ setLoginInPopup}) => {
       <Link to='/'><img src={assets.logo} alt="Logo" className="logo" /></Link>
       <ul id="navbar-menu" className={`navbar-menu${isMenuOpen ? ' is-open' : ''}`}>
         <Link href='/' onClick={() => selectMenu('home')} className={menu === 'home' ? 'active' : ''}>Home</Link>
-        <a href='#explore-menu' onClick={() => selectMenu('about')} className={menu === 'about' ? 'active' : ''}>About</a>
+        <a href='#explore-menu' onClick={() => selectMenu('about')} className={menu === 'about' ? 'active' : ''}>menu</a>
         <a href='#app-download' onClick={() => selectMenu('mobile-app')} className={menu === 'mobile-app' ? 'active' : ''}>mobile app</a>
         <a href='#footer-display' onClick={() => selectMenu('contact')} className={menu === 'contact' ? 'active' : ''}>Contact</a>
       </ul>
@@ -38,7 +40,7 @@ const Navbar = ({ setLoginInPopup}) => {
             </svg>
             
           </Link>
-          <div className="dot"></div>
+          {getTotalCartAmount()===0?'':<div className="dot"></div>}
         </div>
         <button className="navbar-sign-in" onClick={()=>setLoginInPopup(true)}>sign in</button>
         <button

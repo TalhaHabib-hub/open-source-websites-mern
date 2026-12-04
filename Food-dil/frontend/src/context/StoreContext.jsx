@@ -29,9 +29,7 @@ const StoreContextProvider = (props) => {
     }
     return totalAmount;
   }
-  useEffect(() => {
-    console.log('total amount', getTotalCartAmount())
-  }, [cartItems])
+ 
 
 
   const ContextValue = {
@@ -41,6 +39,7 @@ const StoreContextProvider = (props) => {
     setcartItems,
     removeFromCart,
     addToCart,
+    getTotalCartAmount,
   };
   return (
     <StoreContext.Provider value={ContextValue}>

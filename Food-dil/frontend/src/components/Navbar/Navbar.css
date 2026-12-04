@@ -1,11 +1,20 @@
 .navbar {
-  position: relative;
-  z-index: 5;
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  left: 50%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 28px;
-  padding: 20px 0;
+  width: 100vw;
+  min-height: 78px;
+  transform: translateX(-50%);
+  border-bottom: 1px solid rgb(236 236 240 / 90%);
+  background: rgb(255 255 255 / 92%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 20px 10vw;
 }
 
 .navbar .logo {
@@ -205,8 +214,11 @@
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 768px) {
   .navbar {
+    width: 100vw;
+    padding-right: 4vw;
+    padding-left: 4vw;
     gap: 14px;
   }
 

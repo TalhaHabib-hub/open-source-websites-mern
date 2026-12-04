@@ -280,11 +280,62 @@
 }
 
 @media (max-width: 600px) {
-  .cart-items-title,
+  .cart-items {
+    overflow-x: visible;
+  }
+
+  .cart-items-title {
+    display: none;
+  }
+
   .cart-item {
-    gap: 14px;
-    padding-right: 18px;
-    padding-left: 18px;
+    grid-template-columns: 64px minmax(0, 1fr) 32px;
+    grid-template-areas:
+      "image title remove"
+      "image price quantity"
+      "image total total";
+    gap: 8px 12px;
+    min-width: 0;
+    min-height: 116px;
+    padding: 14px;
+  }
+
+  .cart-item img {
+    grid-area: image;
+    width: 64px;
+    height: 64px;
+  }
+
+  .cart-item p:nth-of-type(1) {
+    grid-area: title;
+  }
+
+  .cart-item p:nth-of-type(2) {
+    grid-area: price;
+  }
+
+  .cart-item p:nth-of-type(3) {
+    grid-area: quantity;
+  }
+
+  .cart-item p:nth-of-type(4) {
+    grid-area: total;
+  }
+
+  .cart-item-remove {
+    grid-area: remove;
+  }
+
+  .cart-item p:nth-of-type(2)::before {
+    content: "Price: ";
+  }
+
+  .cart-item p:nth-of-type(3)::before {
+    content: "Qty: ";
+  }
+
+  .cart-item p:nth-of-type(4)::before {
+    content: "Total: ";
   }
 }
 
