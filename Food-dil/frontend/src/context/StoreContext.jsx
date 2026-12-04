@@ -19,9 +19,20 @@ const StoreContextProvider = (props) => {
   )
 
   //Talha useEffect is actually in which we can perform side effects in our components. It takes two arguments: a function that contains the side effect code, and an optional array of dependencies that determine when the effect should run. In this case, we are logging the cartItems state to the console whenever it changes. This is useful for debugging and monitoring the state of our application.
+  const getTotalCartAmount = () => {
+    let totalAmount = 0;
+    for (const each in cartItems) {
+      if (cartItems[each] > 0) {
+        const info = food_list.find((item) => item._id === each);
+        totalAmount += info.price * cartItems[each];
+      }
+    }
+    return totalAmount;
+  }
   useEffect(() => {
-    console.log(cartItems);
-   },[cartItems])
+    console.log('total amount', getTotalCartAmount())
+  }, [cartItems])
+
 
   const ContextValue = {
     // Add any state or functions you want to provide to the context here

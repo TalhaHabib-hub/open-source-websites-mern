@@ -15,7 +15,7 @@ const Navbar = ({ setLoginInPopup}) => {
 
   return (
     <nav className="navbar" aria-label="Main navigation">
-      <img src={assets.logo} alt="Logo" className="logo" />
+      <Link to='/'><img src={assets.logo} alt="Logo" className="logo" /></Link>
       <ul id="navbar-menu" className={`navbar-menu${isMenuOpen ? ' is-open' : ''}`}>
         <Link href='/' onClick={() => selectMenu('home')} className={menu === 'home' ? 'active' : ''}>Home</Link>
         <a href='#explore-menu' onClick={() => selectMenu('about')} className={menu === 'about' ? 'active' : ''}>About</a>
@@ -24,16 +24,20 @@ const Navbar = ({ setLoginInPopup}) => {
       </ul>
       <div className="navbar-right">
         <button className="navbar-icon-button" type="button" aria-label="Search">
+          
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="10.8" cy="10.8" r="7.2" />
             <path d="m16.1 16.1 4.2 4.2" />
           </svg>
         </button>
-        <div className="navbar-cart-icon">
+      <div className="navbar-cart-icon">
+        <Link to='/cart'>
           <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Shopping bag">
             <path d="M5.5 9h13l-1.2 10H6.7L5.5 9Z" />
             <path d="M9 9V7a3 3 0 0 1 6 0v2" />
-          </svg>
+            </svg>
+            
+          </Link>
           <div className="dot"></div>
         </div>
         <button className="navbar-sign-in" onClick={()=>setLoginInPopup(true)}>sign in</button>
