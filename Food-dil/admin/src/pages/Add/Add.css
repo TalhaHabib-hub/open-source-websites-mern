@@ -1,0 +1,146 @@
+.add {
+  width: min(100% - 48px, 760px);
+  margin: 36px auto;
+  color: #252a34;
+}
+
+.add .flex-col {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.add form {
+  gap: 22px;
+  padding: clamp(20px, 4vw, 36px);
+  border: 1px solid #e8ebef;
+  border-radius: 16px;
+  background-color: #fff;
+  box-shadow: 0 12px 32px rgb(34 42 53 / 7%);
+}
+
+.add label,
+.add p {
+  color: #343a46;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.add-img-upload label {
+  display: grid;
+  width: 156px;
+  height: 112px;
+  place-items: center;
+  overflow: hidden;
+  border: 1.5px dashed #e2a095;
+  border-radius: 12px;
+  background-color: #fff8f6;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.add-img-upload label:hover {
+  border-color: tomato;
+  background-color: #fff2ee;
+}
+
+.add-img-upload img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.add input,
+.add textarea,
+.add select {
+  width: 100%;
+  max-width: 600px;
+  min-height: 44px;
+  padding: 11px 13px;
+  border: 1px solid #dfe3e8;
+  border-radius: 8px;
+  outline: none;
+  background-color: #fff;
+  color: #252a34;
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.add input::placeholder,
+.add textarea::placeholder {
+  color: #9aa1ab;
+}
+
+.add input:focus,
+.add textarea:focus,
+.add select:focus {
+  border-color: tomato;
+  box-shadow: 0 0 0 3px rgb(255 99 71 / 12%);
+}
+
+.add textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.add-category-price {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 600px;
+}
+
+.add-category-price > div {
+  min-width: 0;
+}
+
+.add-category-price select,
+.add-category-price input {
+  max-width: none;
+}
+
+.add button {
+  min-width: 132px;
+  min-height: 44px;
+  align-self: flex-start;
+  padding: 10px 24px;
+  border: 0;
+  border-radius: 8px;
+  background-color: tomato;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.add button:hover {
+  transform: translateY(-1px);
+  background-color: #ed513b;
+}
+
+.add button:focus-visible {
+  outline: 3px solid rgb(255 99 71 / 35%);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .add {
+    width: calc(100% - 32px);
+    margin: 20px auto;
+  }
+
+  .add form {
+    gap: 18px;
+    padding: 20px;
+  }
+
+  .add-category-price {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}

@@ -1,6 +1,7 @@
 import express from "express"
 import cors from "cors"
 import { connectDB } from "./config/db.js"
+import foodRouter from "./routes/foodRoutes.js"
 
 
 //app config
@@ -19,6 +20,11 @@ app.get("/", (req, res, next) => {
 
 // db connection
 connectDB();
+
+//api endpoints
+app.use("/api/food", foodRouter)
+app.use('/images',express.static('uploads'))
+
 
 app.listen(PORT, () => {
   console.log(`Server is running at http://localhost:${PORT}`)
