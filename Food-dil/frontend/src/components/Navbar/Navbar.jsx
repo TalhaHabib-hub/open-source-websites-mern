@@ -1,13 +1,20 @@
-import React, { useContext, useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import './Navbar.css'
 import {assets} from '../../assets/frontend_assets/assets'
 import { Link } from 'react-router-dom'
 import { StoreContext } from '../../context/StoreContext'
 const Navbar = ({ setLoginInPopup}) => {
-  //state for menu toggle
   const [menu, setMenu] = useState('home')
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [theme, setTheme] = useState(() => (
+    window.localStorage.getItem('food-dil-frontend-theme') === 'dark' ? 'dark' : 'light'
+  ))
   const {getTotalCartAmount} = useContext(StoreContext)
+
+  useEffect(() => {
+    document.documentElement.dataset.siteTheme = theme
+    window.localStorage.setItem('food-dil-frontend-theme', theme)
+  }, [theme])
 
   const selectMenu = (selectedMenu) => {
     setMenu(selectedMenu)
@@ -19,10 +26,18 @@ const Navbar = ({ setLoginInPopup}) => {
     <nav className="navbar" aria-label="Main navigation">
       <Link to='/'><img src={assets.logo} alt="Logo" className="logo" /></Link>
       <ul id="navbar-menu" className={`navbar-menu${isMenuOpen ? ' is-open' : ''}`}>
-        <Link href='/' onClick={() => selectMenu('home')} className={menu === 'home' ? 'active' : ''}>Home</Link>
-        <a href='#explore-menu' onClick={() => selectMenu('about')} className={menu === 'about' ? 'active' : ''}>menu</a>
-        <a href='#app-download' onClick={() => selectMenu('mobile-app')} className={menu === 'mobile-app' ? 'active' : ''}>mobile app</a>
-        <a href='#footer-display' onClick={() => selectMenu('contact')} className={menu === 'contact' ? 'active' : ''}>Contact</a>
+        <li className={menu === 'home' ? 'active' : ''}>
+          <Link to='/' onClick={() => selectMenu('home')}>Home</Link>
+        </li>
+        <li className={menu === 'about' ? 'active' : ''}>
+          <a href='#explore-menu' onClick={() => selectMenu('about')}>Menu</a>
+        </li>
+        <li className={menu === 'mobile-app' ? 'active' : ''}>
+          <a href='#app-download' onClick={() => selectMenu('mobile-app')}>Mobile app</a>
+        </li>
+        <li className={menu === 'contact' ? 'active' : ''}>
+          <a href='#footer-display' onClick={() => selectMenu('contact')}>Contact</a>
+        </li>
       </ul>
       <div className="navbar-right">
         <button className="navbar-icon-button" type="button" aria-label="Search">
@@ -31,6 +46,25 @@ const Navbar = ({ setLoginInPopup}) => {
             <circle cx="10.8" cy="10.8" r="7.2" />
             <path d="m16.1 16.1 4.2 4.2" />
           </svg>
+        </button>
+        <button
+          className="navbar-theme-toggle"
+          type="button"
+          aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          aria-pressed={theme === 'dark'}
+          title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          onClick={() => setTheme((currentTheme) => currentTheme === 'dark' ? 'light' : 'dark')}
+        >
+          {theme === 'dark' ? (
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z" />
+            </svg>
+          )}
         </button>
       <div className="navbar-cart-icon">
         <Link to='/cart'>

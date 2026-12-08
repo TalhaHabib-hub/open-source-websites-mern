@@ -35,6 +35,30 @@
   font-weight: 500;
 }
 
+html[data-admin-theme="dark"] .sidebar {
+  border-color: #304941;
+  background-color: #1b302c;
+}
+
+html[data-admin-theme="dark"] .sidebar-options {
+  border-color: #3a554b;
+  color: #c0d0c8;
+}
+
+html[data-admin-theme="dark"] .sidebar-options img {
+  filter: brightness(0) invert(0.82);
+}
+
+html[data-admin-theme="dark"] .sidebar-options:hover {
+  background-color: #263d36;
+}
+
+html[data-admin-theme="dark"] .sidebar-options.active {
+  border-color: #d77c5c;
+  background-color: #35473c;
+  color: #fff3e8;
+}
+
 .sidebar-options img {
   display: block;
   width: 20px;

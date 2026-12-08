@@ -28,4 +28,79 @@ button {
 }
 .app-content{
   display: flex;
+  min-height: calc(100vh - 72px);
+  background: #faf9f6;
+}
+
+html[data-admin-theme="dark"] {
+  color-scheme: dark;
+  background: #1b302c;
+}
+
+html[data-admin-theme="dark"] body {
+  background: #1b302c;
+  color: #f1eee5;
+}
+
+html[data-admin-theme="dark"] .navbar {
+  border-color: #304941;
+  background: #1b302c;
+}
+
+html[data-admin-theme="dark"] .navbar .theme-toggle {
+  border-color: #466056;
+  background: #263d36;
+  color: #f2c985;
+}
+
+html[data-admin-theme="dark"] .navbar .logo {
+  filter: brightness(1.5);
+}
+
+html[data-admin-theme="dark"] .navbar .theme-toggle:hover {
+  border-color: #627c70;
+  background: #314a40;
+}
+
+html[data-admin-theme="dark"] .app-content {
+  background: #1b302c;
+}
+
+html[data-admin-theme="dark"] .Toastify__toast {
+  border: 1px solid #40594e;
+  background: #263d36;
+  color: #f1eee5;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 28%);
+}
+
+html[data-admin-theme="dark"] .Toastify__toast-body {
+  color: #f1eee5;
+}
+
+html[data-admin-theme="dark"] .Toastify__close-button {
+  color: #dce5dc;
+  opacity: 0.8;
+}
+
+html[data-admin-theme="dark"] .Toastify__close-button:hover {
+  opacity: 1;
+}
+
+html[data-admin-theme="dark"] .Toastify__progress-bar--success {
+  background: #9cbd83;
+}
+
+html[data-admin-theme="dark"] .Toastify__progress-bar--error {
+  background: #e58b77;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *:not(.Toastify__progress-bar),
+  *:not(.Toastify__progress-bar)::before,
+  *:not(.Toastify__progress-bar)::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

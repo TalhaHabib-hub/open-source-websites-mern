@@ -30,8 +30,14 @@
   margin: 0;
   padding: 0;
   color: #49557e;
+  
   font-size: 17px;
   list-style: none;
+}
+
+.navbar-menu li a {
+  display: block;
+  color: inherit;
 }
 
 .navbar-menu li {
@@ -125,6 +131,47 @@
     background-color 0.2s ease,
     color 0.2s ease,
     transform 0.2s ease;
+}
+
+.navbar-right .navbar-theme-toggle {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  padding: 5px;
+  border: 1px solid #e8e8ec;
+  border-radius: 50%;
+  background: transparent;
+  color: #49557e;
+  box-shadow: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.navbar-theme-toggle svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.navbar-right .navbar-theme-toggle:hover {
+  transform: translateY(-1px);
+  border-color: rgb(255 99 71 / 30%);
+  background: #fff0ed;
+  color: tomato;
+  box-shadow: none;
+}
+
+.navbar-theme-toggle:focus-visible {
+  outline: 3px solid rgb(255 99 71 / 24%);
+  outline-offset: 3px;
 }
 
 .navbar-icon-button svg,
@@ -282,6 +329,12 @@
     box-shadow: none;
   }
 
+  .navbar-right .navbar-theme-toggle {
+    width: 34px;
+    height: 34px;
+    padding: 4px;
+  }
+
   .navbar-right .navbar-menu-toggle:hover {
     background-color: #fff0ed;
     color: tomato;
@@ -326,7 +379,8 @@
   }
 
   .navbar-icon-button svg,
-  .navbar-cart-icon svg {
+  .navbar-cart-icon svg,
+  .navbar-theme-toggle svg {
     width: 22px;
     height: 22px;
   }

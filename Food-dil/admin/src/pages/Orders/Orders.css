@@ -6,3 +6,10 @@
   font-size: 24px;
   font-weight: 600;
 }
+
+html[data-admin-theme="dark"] .orders-page {
+  flex: 1;
+  min-height: calc(100vh - 72px);
+  background: #1b302c;
+  color: #f1eee5;
+}

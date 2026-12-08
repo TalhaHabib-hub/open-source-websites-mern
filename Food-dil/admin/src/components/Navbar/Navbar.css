@@ -2,9 +2,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 4%;
-  border-bottom: 1px solid #a9a9a9;
+  min-height: 72px;
+  padding: 10px clamp(20px, 4vw, 56px);
+  border-bottom: 1px solid #ece8e2;
   background-color: #fff;
+  transition: background-color 180ms ease, border-color 180ms ease;
 }
 
 .navbar .logo {
@@ -20,4 +22,59 @@
   border-radius: 50%;
   object-fit: cover;
   cursor: pointer;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.navbar .theme-toggle {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #e8e4de;
+  border-radius: 50%;
+  background: #faf9f6;
+  color: #536960;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.navbar .theme-toggle:hover {
+  transform: translateY(-1px);
+  border-color: #d7e4dc;
+  background: #eef4ef;
+}
+
+.theme-toggle svg {
+  width: 19px;
+  height: 19px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid rgb(128 165 143 / 45%);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    min-height: 64px;
+    padding: 8px 16px;
+  }
+
+  .navbar-actions {
+    gap: 12px;
+  }
+
+  .navbar .theme-toggle {
+    width: 36px;
+    height: 36px;
+  }
 }
