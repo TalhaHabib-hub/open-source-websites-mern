@@ -1,15 +1,16 @@
 import React, { useContext, useEffect, useState } from 'react'
 import './Navbar.css'
 import {assets} from '../../assets/frontend_assets/assets'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { StoreContext } from '../../context/StoreContext'
-const Navbar = ({ setLoginInPopup}) => {
+const Navbar = ({ setLoginInPopup }) => {
+  const navigate = useNavigate();
   const [menu, setMenu] = useState('home')
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [theme, setTheme] = useState(() => (
     window.localStorage.getItem('food-dil-frontend-theme') === 'dark' ? 'dark' : 'light'
   ))
-  const {getTotalCartAmount} = useContext(StoreContext)
+  const {getTotalCartAmount,token, setToken} = useContext(StoreContext)
 
   useEffect(() => {
     document.documentElement.dataset.siteTheme = theme
@@ -76,7 +77,43 @@ const Navbar = ({ setLoginInPopup}) => {
           </Link>
           {getTotalCartAmount()===0?'':<div className="dot"></div>}
         </div>
-        <button className="navbar-sign-in" onClick={()=>setLoginInPopup(true)}>sign in</button>
+        {!token?
+          <button className="navbar-sign-in" onClick={() => setLoginInPopup(true)}>sign in</button> : <div className='profile-navbar'>
+            <button className="profile-trigger" type="button" aria-label="Open profile menu">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="8" r="3.5" />
+                <path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7" />
+              </svg>
+            </button>
+            <ul className="nav-profile-dropdown">
+              <li>
+                <Link className="nav-profile-option" to="/cart">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5.5 9h13l-1.2 10H6.7L5.5 9Z" />
+                    <path d="M9 9V7a3 3 0 0 1 6 0v2" />
+                  </svg>
+                  <span>Cart</span>
+                </Link>
+              </li>
+              <li>
+                <button
+                  className="nav-profile-option"
+                  type="button"
+                  onClick={() => {
+                    localStorage.removeItem('token')
+                    setToken('')
+                    navigate('/')
+                  }}
+                >
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M10 4H5v16h5" />
+                    <path d="m14 16 4-4-4-4m4 4H9" />
+                  </svg>
+                  <span>Log out</span>
+                </button>
+              </li>
+            </ul>
+          </div>}
         <button
           className={`navbar-menu-toggle${isMenuOpen ? ' is-open' : ''}`}
           type="button"

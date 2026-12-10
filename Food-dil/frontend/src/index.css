@@ -94,10 +94,6 @@ html[data-site-theme="dark"] .navbar-cart-icon .dot {
   border-color: #1b302c;
 }
 
-html[data-site-theme="dark"] .navbar-menu {
-  background-color: #223832;
-}
-
 html[data-site-theme="dark"] .navbar-menu li:not(.active):hover {
   background-color: #2b4037;
 }
@@ -255,6 +251,7 @@ html[data-site-theme="dark"] .footer {
 @media (max-width: 768px) {
   html[data-site-theme="dark"] .navbar-menu {
     border-color: #354d43;
+    background-color: #223832;
   }
 }
 
