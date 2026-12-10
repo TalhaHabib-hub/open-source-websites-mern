@@ -4,13 +4,14 @@ import { assets } from '../../assets/frontend_assets/assets.js'
 import { StoreContext } from '../../context/StoreContext.jsx';
 
 const FoodItem = ({ id, name, price, description, image }) => {
-  // const [itemCount, setItemCount] = useState(0);
+  const {url} = useContext(StoreContext)
+  const [itemCount, setItemCount] = useState(0);
   const { addToCart, removeFromCart, cartItems } = useContext(StoreContext);
 
   return (
     <div className="food-item">
       <div className="food-item-img-container">
-        <img className="food-item-img" src={image} alt={name} />
+        <img className="food-item-img" src={`${url}/images/${image}`} alt={name} />
           {
             !cartItems[id] ? <img onClick={
             () => addToCart(id)} src={assets.add_icon_white} alt='' className='add' /> : <div className='food-item-counter'> 

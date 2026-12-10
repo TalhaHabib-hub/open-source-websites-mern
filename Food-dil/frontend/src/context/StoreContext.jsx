@@ -1,13 +1,23 @@
 
 import { createContext, useEffect, useState } from "react";
-import { food_list } from "../assets/frontend_assets/assets.js";
+import axios from "axios";
 
 export const StoreContext = createContext(null);
 
 const StoreContextProvider = (props) => {
+  const [foodList, setFoodList] = useState([]);
   const url = "http://localhost:4000"
   const [token, setToken] = useState("");
   const [cartItems, setcartItems] = useState({});
+
+  const get_List = async () => {
+    const list = await axios.get(`${url}/api/food/list`);
+    setFoodList(list.data.data);
+  }
+  useEffect(() => {
+    get_List();
+  },[])
+
   const addToCart = (itemId) => {
     if (!cartItems[itemId]) {
       setcartItems((prev) => ({ ...prev, [itemId]: 1 }));
@@ -24,7 +34,7 @@ const StoreContextProvider = (props) => {
     let totalAmount = 0;
     for (const each in cartItems) {
       if (cartItems[each] > 0) {
-        const info = food_list.find((item) => item._id === each);
+        const info = foodList.find((item) => item._id === each);
         totalAmount += info.price * cartItems[each];
       }
     }
@@ -40,7 +50,7 @@ const StoreContextProvider = (props) => {
 
   const ContextValue = {
    
-    food_list,
+    foodList,
     cartItems,
     setcartItems,
     removeFromCart,

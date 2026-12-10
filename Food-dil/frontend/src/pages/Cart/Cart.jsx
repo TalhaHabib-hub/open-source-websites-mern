@@ -5,7 +5,7 @@ import './Cart.css'
 
 const Cart = () => {
   const navigate = useNavigate();
-  const { cartItems, food_list,removeFromCart ,getTotalCartAmount} = useContext(StoreContext);
+  const { cartItems, foodList,removeFromCart ,getTotalCartAmount,url} = useContext(StoreContext);
 
   return (
     <div className='cart'>
@@ -18,11 +18,11 @@ const Cart = () => {
           <p>Total</p>
           <p>Remove</p>
         </div>
-        {food_list.map((each) => {
+        {foodList.map((each) => {
           if (cartItems[each._id] > 0) {
             return (
               <div className="cart-item" key={each._id}>
-                <img src={each.image} alt={each.name} />
+                <img src={`${url}/images/${each.image}`} alt={each.name} />
                 <p>{each.name}</p>
                 <p>${each.price.toFixed(2)}</p>
                 <p>{cartItems[each._id]}</p>
