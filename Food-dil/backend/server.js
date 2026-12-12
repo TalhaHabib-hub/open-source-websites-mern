@@ -22,7 +22,6 @@ app.get("/", (req, res, next) => {
 })
 
 // db connection
-connectDB();
 
 //api endpoints
 app.use("/api/food", foodRouter)
@@ -30,7 +29,8 @@ app.use('/images', express.static('uploads'))
 app.use('/api/user', userRouter);
 app.use('/api/cart',cartRouter)
 
-
+await connectDB();
+// app.listen(process.env.PORT || 4000, () => console.log(`Server started at http://localhost:${PORT}`));
 app.listen(PORT, () => {
   console.log(`Server is running at http://localhost:${PORT}`)
 })

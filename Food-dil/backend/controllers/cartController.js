@@ -40,5 +40,18 @@ const remove_from_cart = async (req, res) => {
     res.json({success:false, message :"the item isn't removed from cart"})
 }
 };
-const cart_list = async (req, res) => {};
+const cart_list = async (req, res) => {
+  
+  try{
+  const foods = await foodModel.find({});
+  const user_id = req.body.userId;
+  const user =await  userModel.findById(user_id);
+  const cartData =  user.cartData;
+  const foodList = foods.filter((each) => cartData[each._id.toString()]>0);
+    res.json({ success: true, data: foodList })
+  } catch (error) {
+    console.log(error);
+    res.json({success:false,message:'the listing is failed'})
+    }
+};
 export { add_to_cart, remove_from_cart, cart_list };

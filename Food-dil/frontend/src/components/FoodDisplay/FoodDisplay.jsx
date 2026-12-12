@@ -3,6 +3,7 @@ import './FoodDisplay.css'
 import { StoreContext } from '../../context/StoreContext.jsx';
 import FoodItem from '../FoodItem/FoodItem.jsx';
 import { useEffect } from 'react';
+import { assets } from '../../assets/frontend_assets/assets.js';
 
 const FoodDisplay = ({category}) => {
   // const { food_list } = useContext(StoreContext);
