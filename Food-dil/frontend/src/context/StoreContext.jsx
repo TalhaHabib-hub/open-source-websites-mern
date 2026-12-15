@@ -9,6 +9,21 @@ const StoreContextProvider = (props) => {
   const url = "http://localhost:4000"
   const [token, setToken] = useState("");
   const [cartItems, setcartItems] = useState({});
+  
+  const get_Cart_items_id = async () => {
+     const token = localStorage.getItem("token");
+    const list_Cart = await axios.get(`${url}/api/cart/list`,{headers:{token}});
+    setcartItems(list_Cart.data.data);
+    console.log(list_Cart.data.data)
+    /*
+    console.log(cartItems);
+    setcartItems doesn't change cartItems immediately. It tells React, "use this new value on the next render." The function that's running still holds the old cartItems, which is {}.
+*/
+  }
+  useEffect(() => {
+    get_Cart_items_id();
+  },[])
+
 
   const get_List = async () => {
     const list = await axios.get(`${url}/api/food/list`);
@@ -18,17 +33,46 @@ const StoreContextProvider = (props) => {
     get_List();
   },[])
 
-  const addToCart = (itemId) => {
-    if (!cartItems[itemId]) {
-      setcartItems((prev) => ({ ...prev, [itemId]: 1 }));
-    } else {
-      setcartItems((prev) => ({ ...prev, [itemId]: prev[itemId] + 1 }));
+  const addToCart = async (itemId) => {
+    setcartItems((prev) => ({ ...prev, [itemId]: (prev[itemId] || 0) + 1 }));
+    try {
+      const token = localStorage.getItem("token");
+      const response = await axios.post(`${url}/api/cart/add`, { itemId },{headers:{token}})
+      console.log(response);
+      if (response.data.success) {
+        console.log('items added',response.data)
+      } else {
+        get_Cart_items_id();
+        console.log('items not added',response.data)
+      }
+    } catch (error) {
+      console.log(error);
+      get_Cart_items_id();
     }
+    // if (!cartItems[itemId]) {
+    //   setcartItems((prev) => ({ ...prev, [itemId]: 1 }));
+    // } else {
+    //   setcartItems((prev) => ({ ...prev, [itemId]: prev[itemId] + 1 }));
+    // }
   };
 
-  const removeFromCart = (itemId) => (
-   setcartItems((prev)=>( {...prev,[itemId]:prev[itemId]-1}))
-  )
+  const removeFromCart = async (itemId) => {
+    setcartItems((prev) => ({ ...prev, [itemId]: prev[itemId] - 1 }))
+     try {
+      const token = localStorage.getItem("token");
+      const response = await axios.post(`${url}/api/cart/remove`, { itemId },{headers:{token}})
+      console.log(response);
+      if (response.data.success) {
+        console.log('items removed',response.data)
+      } else {
+        get_Cart_items_id();
+        console.log('items not added',response.data)
+      }
+    } catch (error) {
+      console.log(error);
+      get_Cart_items_id();
+    }
+  }
 
   const getTotalCartAmount = () => {
     let totalAmount = 0;
@@ -59,6 +103,7 @@ const StoreContextProvider = (props) => {
     url,
     token,
     setToken,
+    get_Cart_items_id,
   };
   return (
     <StoreContext.Provider value={ContextValue}>

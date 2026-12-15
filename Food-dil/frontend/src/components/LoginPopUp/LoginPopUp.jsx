@@ -8,7 +8,7 @@ import { StoreContext } from '../../context/StoreContext';
 
 const LoginPopUp = ({setLoginInPopup}) => {
   const [currState, setcurrState] = useState('sign-up');
-  const {url,token,setToken} =useContext(StoreContext)
+  const {url,token,setToken,get_Cart_items_id} =useContext(StoreContext)
   const [data, setdata] = useState({
     name: '',
     email: '',
@@ -27,6 +27,7 @@ const LoginPopUp = ({setLoginInPopup}) => {
       setToken(response.data.token);
       localStorage.setItem("token",response.data.token)
       setLoginInPopup(false);
+      get_Cart_items_id();
     } else {
       alert(response.data.message)
     }

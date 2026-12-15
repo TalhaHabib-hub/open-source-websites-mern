@@ -3,7 +3,7 @@ import userModel from "../models/userModel.js";
 
 const add_to_cart = async (req, res) => {
   try {
-    const user = await userModel.findById({ _id: req.body.userId });
+    const user = await userModel.findById( req.body.userId );
     const cartData = await user.cartData;
     if (!cartData[req.body.itemId]) {
       cartData[req.body.itemId] = 1;
@@ -46,9 +46,10 @@ const cart_list = async (req, res) => {
   const foods = await foodModel.find({});
   const user_id = req.body.userId;
   const user =await  userModel.findById(user_id);
-  const cartData =  user.cartData;
-  const foodList = foods.filter((each) => cartData[each._id.toString()]>0);
-    res.json({ success: true, data: foodList })
+    const cartData = user.cartData;
+    
+  // const foodList = foods.filter((each) => cartData[each._id.toString()]>0);
+    res.json({ success: true, data: cartData })
   } catch (error) {
     console.log(error);
     res.json({success:false,message:'the listing is failed'})

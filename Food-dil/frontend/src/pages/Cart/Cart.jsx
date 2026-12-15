@@ -1,11 +1,14 @@
-import React, { useContext } from 'react'
+import React, { useContext, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {StoreContext} from '../../context/StoreContext'
 import './Cart.css'
 
 const Cart = () => {
   const navigate = useNavigate();
-  const { cartItems, foodList,removeFromCart ,getTotalCartAmount,url} = useContext(StoreContext);
+  const { cartItems, foodList, removeFromCart, getTotalCartAmount, url, get_Cart_items_id } = useContext(StoreContext);
+  useEffect(() => {
+    get_Cart_items_id();
+  },[])
 
   return (
     <div className='cart'>
