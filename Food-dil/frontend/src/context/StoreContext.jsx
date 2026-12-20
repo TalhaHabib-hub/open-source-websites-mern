@@ -11,7 +11,6 @@ const StoreContextProvider = (props) => {
   const [cartItems, setcartItems] = useState({});
   
   const get_Cart_items_id = async () => {
-     const token = localStorage.getItem("token");
     const list_Cart = await axios.get(`${url}/api/cart/list`,{headers:{token}});
     setcartItems(list_Cart.data.data);
     console.log(list_Cart.data.data)
@@ -36,9 +35,7 @@ const StoreContextProvider = (props) => {
   const addToCart = async (itemId) => {
     setcartItems((prev) => ({ ...prev, [itemId]: (prev[itemId] || 0) + 1 }));
     try {
-      const token = localStorage.getItem("token");
       const response = await axios.post(`${url}/api/cart/add`, { itemId },{headers:{token}})
-      console.log(response);
       if (response.data.success) {
         console.log('items added',response.data)
       } else {
@@ -59,7 +56,6 @@ const StoreContextProvider = (props) => {
   const removeFromCart = async (itemId) => {
     setcartItems((prev) => ({ ...prev, [itemId]: prev[itemId] - 1 }))
      try {
-      const token = localStorage.getItem("token");
       const response = await axios.post(`${url}/api/cart/remove`, { itemId },{headers:{token}})
       console.log(response);
       if (response.data.success) {
