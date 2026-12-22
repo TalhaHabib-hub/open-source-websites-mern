@@ -57,7 +57,6 @@ const StoreContextProvider = (props) => {
     setcartItems((prev) => ({ ...prev, [itemId]: prev[itemId] - 1 }))
      try {
       const response = await axios.post(`${url}/api/cart/remove`, { itemId },{headers:{token}})
-      console.log(response);
       if (response.data.success) {
         console.log('items removed',response.data)
       } else {
