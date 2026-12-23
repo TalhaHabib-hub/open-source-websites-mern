@@ -10,7 +10,6 @@ const createToken = (id) => {
 const login = async (req, res) => {
   const { email, password } = req.body;
   try {
-    
     const user = await userModel.findOne({ email });
     if (!user) {
       return res.json({ success: false, message: "User doesn't exists" });
@@ -60,10 +59,27 @@ const register = async (req, res) => {
 
     const user = await newUser.save();
     const token = createToken(user._id);
-    return res.json({ success: true, token, message:"your are registered" });
+    return res.json({ success: true, token, message: "your are registered" });
   } catch (error) {
     console.log("ERROR");
     return res.json({ success: false, message: "there is an error" });
   }
 };
-export { login, register };
+
+const get_user_Name = async (req, res) => {
+  try {
+    const user = await userModel.findById(req.body.userId).select("name");
+    if (!user) {
+      return res
+        .status(404)
+        .json({ success: false, message: "User not found" });
+    }
+    return res.json({ success: true, name: user.name });
+  } catch (error) {
+    console.error("Failed to get user name:", error);
+    return res
+      .status(500)
+      .json({ success: false, message: "Could not get user name" });
+  }
+};
+export { login, register, get_user_Name };

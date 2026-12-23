@@ -1,7 +1,6 @@
 import React, { use } from 'react'
 import { useState } from 'react'
 import './LoginPopUp.css'
-import { assets } from '../../assets/frontend_assets/assets';
 import axios from "axios"
 import { useContext } from 'react';
 import { StoreContext } from '../../context/StoreContext';
@@ -48,7 +47,16 @@ const LoginPopUp = ({setLoginInPopup}) => {
       <form onSubmit={handleSubmit} className='login-popup-container'>
         <div className="login-popup-title">
           <h2>{currState}</h2>
-          <img onClick={()=>setLoginInPopup(false)} src={assets.cross_icon} alt="" />
+          <button
+            className="login-popup-close"
+            type="button"
+            aria-label="Close login popup"
+            onClick={() => setLoginInPopup(false)}
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
         </div>
         <div className="login-popup-inputs">
           {currState==='sign-up'?<input onChange={onChangeHandler} value={data.name} name='name' type="text" required placeholder='i.e. Talha'/>:<></>}  

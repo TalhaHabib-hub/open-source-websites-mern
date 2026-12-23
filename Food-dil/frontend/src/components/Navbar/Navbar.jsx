@@ -67,16 +67,17 @@ const Navbar = ({ setLoginInPopup }) => {
             </svg>
           )}
         </button>
-      <div className="navbar-cart-icon">
-        <Link to='/cart'>
-          <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Shopping bag">
-            <path d="M5.5 9h13l-1.2 10H6.7L5.5 9Z" />
-            <path d="M9 9V7a3 3 0 0 1 6 0v2" />
-            </svg>
+        {token ?
+          <div className="navbar-cart-icon">
+            <Link to='/cart'>
+              <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Shopping bag">
+                <path d="M5.5 9h13l-1.2 10H6.7L5.5 9Z" />
+                <path d="M9 9V7a3 3 0 0 1 6 0v2" />
+              </svg>
             
-          </Link>
-          {getTotalCartAmount()===0?'':<div className="dot"></div>}
-        </div>
+            </Link>
+            {getTotalCartAmount() === 0 ? '' : <div className="dot"></div>}
+          </div> : ""}
         {!token?
           <button className="navbar-sign-in" onClick={() => setLoginInPopup(true)}>sign in</button> : <div className='profile-navbar'>
             <button className="profile-trigger" type="button" aria-label="Open profile menu">
