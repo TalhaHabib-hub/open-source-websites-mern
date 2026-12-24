@@ -7,6 +7,10 @@
   overflow: hidden;
   border-radius: 12px;
 }
+
+html[data-site-theme="dark"] .header {
+  background-image: url('/image.png');
+}
 .header-content{
   position: absolute;
   bottom: 8%;

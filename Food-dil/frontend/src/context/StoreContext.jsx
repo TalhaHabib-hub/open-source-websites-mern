@@ -111,11 +111,12 @@ const StoreContextProvider = (props) => {
   const getTotalCartAmount = () => {
     let totalAmount = 0;
     if (cartItems) {
-      
       for (const each in cartItems) {
         if (cartItems[each] > 0) {
           const info = foodList.find((item) => item._id === each);
-          totalAmount += info.price * cartItems[each];
+          if (info) {
+            totalAmount += info.price * cartItems[each];
+          }
         }
       }
     }
