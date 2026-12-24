@@ -44,7 +44,9 @@ const StoreContextProvider = (props) => {
     }
   };
   useEffect(() => {
-    get_the_user();
+    get_the_user(token
+      
+    );
   },[token])
 
   const get_List = async () => {
@@ -108,10 +110,13 @@ const StoreContextProvider = (props) => {
   };
   const getTotalCartAmount = () => {
     let totalAmount = 0;
-    for (const each in cartItems) {
-      if (cartItems[each] > 0) {
-        const info = foodList.find((item) => item._id === each);
-        totalAmount += info.price * cartItems[each];
+    if (cartItems) {
+      
+      for (const each in cartItems) {
+        if (cartItems[each] > 0) {
+          const info = foodList.find((item) => item._id === each);
+          totalAmount += info.price * cartItems[each];
+        }
       }
     }
     return totalAmount;
