@@ -1,27 +1,48 @@
-import React, { useContext } from 'react'
+import React, { useContext, useState } from 'react'
 import './PlaceOrder.css'
 import { StoreContext } from '../../context/StoreContext'
 const PlaceOrder = () => {
-  const  {getTotalCartAmount} = useContext(StoreContext)
+  
+  const { token, foodList, getTotalCartAmount, cartItems } = useContext(StoreContext)
+  const [data, setData] = useState({
+    firstName:"",
+    lastName:"",
+    email:"",
+    street:"",
+    city:"",
+    state:"",
+    zipcode: "",
+    country: "",
+    phone:"",
+  })
+
+  const onChangeHandler = (e) => {
+    const { name, value } = e.target;
+
+    setData((prevData) => ({
+      ...prevData,[name]:value,
+    }))
+  }
+
   return (
     <form className='place-order'>
       <div className="place-order-left">
         <p className="title">Delivery Information</p>
         <div className="multi-fields">
-          <input type="text" placeholder='First Name' />
-          <input type="text" placeholder='Last Name'  />
+          <input type="text" name="firstName" value={data.firstName} onChange={onChangeHandler} placeholder='First Name' />
+          <input type="text" name="lastName" value={data.lastName} onChange={onChangeHandler} placeholder='Last Name' />
         </div>
-        <input type="email" placeholder='Emails Address' />
-        <input type="text" placeholder='street' />
+        <input type="email" name="email" value={data.email} onChange={onChangeHandler} placeholder='Emails Address' />
+        <input type="text" name="street" value={data.street} onChange={onChangeHandler} placeholder='street' />
         <div className="multi-fields">
-          <input type="text" placeholder='City' />
-          <input type="text" placeholder='State'  />
+          <input type="text" name="city" value={data.city} onChange={onChangeHandler} placeholder='City' />
+          <input type="text" name="state" value={data.state} onChange={onChangeHandler} placeholder='State' />
         </div>
         <div className="multi-fields">
-          <input type="text" placeholder='Zip Code' />
-          <input type="text" placeholder='Country' />
+          <input type="text" name="zipcode" value={data.zipcode} onChange={onChangeHandler} placeholder='Zip Code' />
+          <input type="text" name="country" value={data.country} onChange={onChangeHandler} placeholder='Country' />
         </div>
-          <input type="text" placeholder='Phone' />
+        <input type="text" name="phone" value={data.phone} onChange={onChangeHandler} placeholder='Phone' />
       </div>
       <div className="place-order-right">
          <div className="cart-total">
