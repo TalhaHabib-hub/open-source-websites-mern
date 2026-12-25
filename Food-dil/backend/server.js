@@ -5,6 +5,7 @@ import foodRouter from "./routes/foodRoutes.js"
 import userRouter from './routes/userRouter.js'
 import cartRouter from './routes/cartRoutes.js'
 import 'dotenv/config'
+import orderRouter from "./routes/orderRoute.js"
 
 
 //app config
@@ -27,7 +28,8 @@ app.get("/", (req, res, next) => {
 app.use("/api/food", foodRouter)
 app.use('/images', express.static('uploads'))
 app.use('/api/user', userRouter);
-app.use('/api/cart',cartRouter)
+app.use('/api/cart', cartRouter)
+app.use('/app/order',orderRouter)
 
 await connectDB();
 // app.listen(process.env.PORT || 4000, () => console.log(`Server started at http://localhost:${PORT}`));

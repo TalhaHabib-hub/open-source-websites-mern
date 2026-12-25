@@ -94,12 +94,14 @@ html[data-site-theme="dark"] .navbar-cart-icon .dot {
   border-color: #1b302c;
 }
 
-html[data-site-theme="dark"] .navbar-menu li:not(.active):hover {
-  background-color: #2b4037;
-}
-
 html[data-site-theme="dark"] .navbar-right .navbar-menu-toggle {
   color: #d9e3dc;
+}
+
+@media (max-width: 768px) {
+  html[data-site-theme="dark"] .navbar-menu li:not(.active):hover {
+    background-color: #2b4037;
+  }
 }
 
 html[data-site-theme="dark"] .explore-menu h1,
